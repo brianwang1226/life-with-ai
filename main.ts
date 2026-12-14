@@ -2,6 +2,7 @@
 // Gate 1-140 chars; entry sits in the 50-65% band.
 // Two beats: the AI proofreads the apology,
 // then footnotes that every word was meant. Short kicker.
+// Revised after a run: added the one-line guard above.
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,6 +14,9 @@ function validateEntry(text: string): void {
   const count = [...text].length;
   if (count < 1 || count > MAX_CHARS || text.trim().length === 0) {
     throw new Error(`entry must be 1-${MAX_CHARS} chars, got ${count}`);
+  }
+  if (text.includes("\n")) {
+    throw new Error("entry must stay on one line");
   }
 }
 validateEntry(ENTRY);
